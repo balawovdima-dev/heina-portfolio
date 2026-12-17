@@ -164,9 +164,7 @@ const CONTACT = {
   email: "hello@example.com", // TODO: real email
   cv: "#", // TODO: link to CV PDF
   socials: [
-    { label: "Behance", href: "#" },
-    { label: "Instagram", href: "#" },
-    { label: "LinkedIn", href: "#" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/veronika-heina-706a34456/" },
   ],
 };
 
@@ -396,7 +394,7 @@ function DiplomaReview() {
         </h2>
       </div>
       <p className="rvsub">
-        My Lumières diploma project was graded <b className="pk">100</b> out of
+        My Lumières diploma project was graded <b className="pk">96</b> out of
         100.
       </p>
       <div className="rvw">
