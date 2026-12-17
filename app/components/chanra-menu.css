@@ -1,0 +1,59 @@
+/* Chanra — interactive menu deck, front/back lightbox and illustration marquee.
+   Ported from the static chanra.html export; scoped under .ch-* classes. */
+
+.ch-deck-wrap{--c-gold:#D8B47A;--c-text:#EDE6D6;--c-muted:rgba(237,230,214,.62);--c-line:rgba(237,230,214,.14);--c-pad:clamp(20px,4.6vw,72px)}
+.ch-osw{font-family:var(--font-oswald),sans-serif;font-weight:500;text-transform:uppercase;line-height:.92}
+.ch-mono{font-family:var(--font-jetbrains-mono),monospace;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.ch-ser{font-family:var(--font-instrument-serif),serif;font-style:italic;font-weight:400}
+
+/* fanned hand of eight tarot-like cards */
+.ch-hand{position:relative;height:clamp(420px,40vw,570px);margin-top:clamp(30px,4vw,50px)}
+.ch-hand figure{position:absolute;left:50%;top:clamp(36px,3.6vw,52px);width:clamp(130px,14vw,205px);margin:0 0 0 calc(clamp(130px,14vw,205px)/-2);cursor:pointer;
+  transform:translateX(calc(var(--i)*clamp(96px,10.4vw,150px))) translateY(calc(var(--i)*var(--i)*3.4px)) rotate(calc(var(--i)*2.4deg));transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:1}
+.ch-hand figure:hover,.ch-hand figure:focus-visible{transform:translateX(calc(var(--i)*clamp(96px,10.4vw,150px))) translateY(calc(var(--i)*var(--i)*3.4px - 40px)) rotate(calc(var(--i)*2.4deg)) scale(1.06);z-index:9;outline:none}
+.ch-tarot{position:relative;overflow:hidden;aspect-ratio:11/19;background:#0E0C11;border:1px solid rgba(216,180,122,.35);border-radius:12px;box-shadow:0 0 18px -8px var(--c),0 18px 36px rgba(0,0,0,.6);transition:box-shadow .4s,border-color .4s}
+.ch-tarot::before{content:"";position:absolute;inset:7px;border:1px solid rgba(216,180,122,.28);border-radius:7px;pointer-events:none}
+.ch-tarot img{position:absolute;inset:7% 8%;width:84%;height:86%;object-fit:contain}
+.ch-tarot .rn{position:absolute;left:0;right:0;top:8px;text-align:center;font-family:var(--font-instrument-serif),serif;font-size:13px;color:var(--c-gold);letter-spacing:.12em}
+.ch-hand figure:hover .ch-tarot,.ch-hand figure:focus-visible .ch-tarot{border-color:var(--c);box-shadow:0 0 36px -8px var(--c),0 26px 46px rgba(0,0,0,.6)}
+.ch-tip{position:absolute;left:50%;top:calc(100% + 16px);transform:translate(-50%,-8px);text-align:center;white-space:nowrap;opacity:0;transition:.3s;pointer-events:none}
+.ch-tip b{display:block;font-size:26px;color:var(--c);font-weight:500}
+.ch-tip span{display:block;font-size:10px;color:var(--c-text);margin-top:4px}
+.ch-hand figure:hover .ch-tip,.ch-hand figure:focus-visible .ch-tip{opacity:1;transform:translate(-50%,0)}
+.ch-hint{text-align:center;color:var(--c-gold);margin-top:30px}
+
+/* lightbox: front + back + caption */
+.ch-lb{position:fixed;inset:0;z-index:60;background:rgba(6,5,8,.92);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:30px}
+.ch-lbin{display:grid;grid-template-columns:auto auto 260px;gap:28px;align-items:center;max-height:90vh}
+.ch-lbin img{height:min(82vh,760px);width:auto}
+.ch-lbt{color:var(--c-text)}
+.ch-lbt .ch-mono{color:var(--c-muted);display:block}
+.ch-lbt b{display:block;font-size:46px;color:var(--c);margin:8px 0;font-weight:500}
+.ch-lbt em{font-size:22px}
+.ch-lb .x{position:absolute;top:22px;right:28px;background:none;border:1px solid var(--c-line);color:var(--c-text);border-radius:999px;padding:8px 14px;cursor:pointer}
+
+/* illustration marquee */
+.ch-marq{overflow:hidden;margin-top:clamp(30px,4vw,50px);background:#000}
+.ch-marq .track{display:flex;width:max-content;animation:ch-mq 70s linear infinite}
+.ch-marq:hover .track{animation-play-state:paused}
+.ch-marq figure{flex:none;margin:0 clamp(14px,1.6vw,24px) 0 0;height:clamp(340px,34vw,490px);aspect-ratio:661/1420}
+.ch-marq img{width:100%;height:100%;object-fit:contain;transition:transform .4s}
+.ch-marq figure:hover img{transform:scale(1.05)}
+@keyframes ch-mq{to{transform:translateX(-50%)}}
+
+@media(max-width:980px){
+  .ch-hand{height:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 var(--c-pad)}
+  .ch-hand figure{position:static;width:auto;margin:0;transform:none!important}
+  .ch-tip{display:none}
+  .ch-lbin{grid-template-columns:1fr 1fr}.ch-lbin img{height:auto;width:100%}.ch-lbt{grid-column:span 2}
+}
+@media(prefers-reduced-motion:reduce){.ch-marq .track{animation:none}.ch-marq{overflow-x:auto}}
+
+/* section headings (as in chanra.html .sh) */
+.ch-sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.ch-sh .num{color:#D8B47A;margin-bottom:14px}
+.ch-sh h2{margin:0;font-size:clamp(52px,7vw,104px);color:#EDE6D6}
+.ch-sh p{margin:0;max-width:520px;font-size:18px;line-height:1.6;color:rgba(237,230,214,.62)}
+.ch-sh p em{font-style:normal;color:#EDE6D6}
+.ch-hl{position:relative;display:inline-block;z-index:0}
+.ch-hl::before{content:"";position:absolute;z-index:-1;left:-300px;right:-12px;bottom:.12em;height:.34em;background:rgba(201,163,230,.45);border-radius:0 999px 999px 0}
