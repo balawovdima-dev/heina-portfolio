@@ -161,10 +161,12 @@ const TRAITS = [
 ];
 
 const CONTACT = {
-  email: "hello@example.com", // TODO: real email
-  cv: "#", // TODO: link to CV PDF
+  email: "heinaveronika@gmail.com",
   socials: [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/veronika-heina-706a34456/" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/veronika-heina-706a34456/",
+    },
   ],
 };
 
@@ -551,9 +553,6 @@ function MeetMe() {
             <a className="cta" href="#contact">
               Let’s talk →
             </a>
-            <a className="ghost" href={CONTACT.cv}>
-              Download CV ↓
-            </a>
           </div>
         </div>
       </div>
@@ -579,7 +578,6 @@ function Footer() {
             {s.label} ↗
           </a>
         ))}
-        <a href={CONTACT.cv}>CV (PDF) ↗</a>
       </div>
       <div className="fb mono">
         <span>© 2026 Veronika Heina</span>
